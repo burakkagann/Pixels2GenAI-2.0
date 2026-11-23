@@ -1,0 +1,75 @@
+/* /exhibitions/2026-03 page parts on top of page-anatomy.css (cohesion mock-up MK-EX3, 20 Nov;
+   catalog share page approved 23 Nov). Full-width work rows with stone strips, process strip,
+   catalog block, credits. Site tokens only. Pixels2GenAI Project. */
+
+main.exhibition-page { display: block; max-width: none; margin: 0; padding: 0; }
+.xp-top { padding-bottom: 40px; }
+
+/* Card header strips: a calm stone tone instead of ink, so the art leads (CH-1, 20 Nov).
+   :root raises specificity above page-anatomy's dark .pa .f-ink override. */
+:root main.exhibition-page .pa-strip.f-ink { --fill: var(--bg-warm-3); --on-fill: var(--fg); }
+:root[data-theme="light"] main.exhibition-page .pa-strip.f-ink { --fill: var(--bg-4); --on-fill: var(--fg); }
+/* long credit lines (artist · year) wrap under the title instead of overflowing */
+.exhibition-page .pa-strip { flex-wrap: wrap; gap: 6px 12px; }
+.exhibition-page .pa-strip .m { white-space: normal; opacity: 1; }
+
+/* hero: address line under the button; poster at the approved size */
+.xp-actions { margin: 4px 0 20px; }
+.xp-addr { margin: 0; font-family: var(--mono); font-size: max(11px, var(--fs-min)); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); line-height: 1.5; }
+.exhibition-page .pa-poster { max-width: 340px; }
+/* width/height attributes reserve space; without height:auto the img kept 1000px tall at 340px wide (stretched). */
+.exhibition-page .pa-poster img { display: block; height: auto; aspect-ratio: 4 / 5; }
+@media (max-width: 900px) { .exhibition-page .pa-poster { max-width: 220px; } }
+
+/* Academis + facts cards */
+.xp-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; margin-top: 32px; align-items: start; }
+@media (max-width: 900px) { .xp-two { grid-template-columns: 1fr; } }
+.xp-two .pa-small { margin-bottom: 12px; }
+.xp-two .pa-small:last-child { margin-bottom: 0; }
+.pa-small a, .xp-facts a, .xp-kind a, .xp-pg a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.xp-facts { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; font-family: var(--serif); font-size: 15px; line-height: 1.4; }
+.xp-facts dt { font-family: var(--mono); font-size: max(10px, var(--fs-min)); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-3); padding-top: 3px; }
+.xp-facts dd { margin: 0; color: var(--fg-2); }
+
+/* catalog block */
+.xp-cat-body { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; padding: 22px; align-items: start; }
+@media (max-width: 640px) { .xp-cat-body { grid-template-columns: 1fr; gap: 18px; padding: 14px; } }
+.xp-cat-cover { margin: 0; border: 2px solid var(--frame); background: var(--mat); box-shadow: 3px 3px 0 var(--depth); max-width: 200px; }
+.xp-cat-cover img { width: 100%; height: auto; aspect-ratio: 566 / 800; object-fit: cover; }
+@media (max-width: 640px) { .xp-cat-cover { max-width: 150px; } }
+.xp-cat-text { min-width: 0; }
+.xp-cat-title { margin: 0; font-family: var(--sans); font-weight: 800; font-size: 26px; letter-spacing: -.01em; line-height: 1.1; }
+.xp-cat-sub { margin: 4px 0 14px; font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--fg-2); }
+.xp-cat-credit { margin: 0 0 6px; font-family: var(--sans); font-weight: 600; font-size: 16px; }
+.xp-cat-meta { margin: 0 0 18px; font-family: var(--mono); font-size: max(11px, var(--fs-min)); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.xp-cat-dl { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 18px; }
+.xp-cat-dl .xp-cat-meta { margin: 0; }
+
+/* work rows: text left, process strip right */
+.exhibition-page .pa-ser-body { grid-template-columns: 240px minmax(0, 1fr); }
+@media (max-width: 900px) { .exhibition-page .pa-ser-body { grid-template-columns: 1fr; gap: 14px; } }
+.xp-ser-text { min-width: 0; }
+.xp-ser-text .pa-small { margin: 0 0 12px; line-height: 1.5; }
+.xp-lede { font-family: var(--sans); font-weight: 600; font-size: 15px; line-height: 1.35; margin: 0 0 8px; }
+.xp-kind, .xp-pg { font-family: var(--mono); font-size: max(11px, var(--fs-min)); letter-spacing: .04em; color: var(--fg-3); margin: 6px 0 0; line-height: 1.45; overflow-wrap: anywhere; }
+figure.pa-step { margin: 0; }
+
+/* the mat is the button that opens the lightbox */
+button.pa-mat { display: block; width: 100%; appearance: none; margin: 0; font: inherit; color: inherit; cursor: pointer; transition: transform .12s ease; }
+button.pa-mat:hover { transform: translate(-1px, -1px); }
+.pa-mat img { height: auto; object-fit: contain; }
+
+/* live captures: 16:10 mats, image or looping video */
+#live .pa-mat img, #live .pa-mat video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; }
+
+/* credits */
+.xp-credits { max-width: 72ch; padding-top: 48px; }
+.xp-credits h2 { margin: 0 0 10px; font-family: var(--mono); font-size: max(11px, var(--fs-min)); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-3); }
+.xp-credits .pa-small { max-width: none; margin: 0; }
+
+/* mobile polish (R-7cf5-52) */
+.xp-top .pa-ws-lead { margin-bottom: 22px; }
+.xp-addr .nw { white-space: nowrap; }
+.exhibition-modal-imgwrap img[hidden] { display: none; }
+.exhibition-modal-imgwrap video { display: block; width: 100%; max-height: 88vh; object-fit: contain; background: var(--bg-deep); }
+.exhibition-modal-imgwrap video[hidden] { display: none; }

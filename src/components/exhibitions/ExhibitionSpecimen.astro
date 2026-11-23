@@ -54,7 +54,7 @@ const frames: Frame[] = (ex.landingWall ?? [])
       const count = series?.workIds.length ?? 1;
       const label = print.subtitle ? `${print.title} · ${print.subtitle}` : print.title;
       return {
-        href: series ? `${base}#series-${series.id}` : `${base}#prints`,
+        href: print.workId ? `${base}#w-${print.workId}` : `${base}#works`,
         src: print.src,
         alt: `${label}, printed work by ${print.artist}.`,
         // A guest's series is titled with the artist's name, so its frame shows the work's title instead.
@@ -65,7 +65,7 @@ const frames: Frame[] = (ex.landingWall ?? [])
     const live = ex.animatedWorks.find((w) => w.id === id);
     if (live?.stillSrc) {
       return {
-        href: `${base}#live-${live.id}`,
+        href: live.workId ? `${base}#w-${live.workId}` : `${base}#live`,
         src: live.stillSrc,
         alt: `${live.title}, still frame of the live piece by ${live.artist}.`,
         tag: live.title,
