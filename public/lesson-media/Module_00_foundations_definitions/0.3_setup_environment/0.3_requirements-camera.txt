@@ -1,3 +1,4 @@
 # Pixels2GenAI camera kit: add this for the Module 11 lessons that read a webcam.
 # Install it after the core kit: python -m pip install -r 0.3_requirements-camera.txt
-mediapipe
+# Pinned to the version the Module 11 scripts were tested with (23 Nov 2026).
+mediapipe==1.2.3

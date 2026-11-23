@@ -6,4 +6,6 @@ matplotlib>=3.8
 scipy>=1.11
 imageio>=2.30
 pandas>=2.0
-opencv-python>=4.8
+# The contrib build of OpenCV, because the camera kit's mediapipe needs it.
+# Installing opencv-python as well would give two packages that both provide cv2.
+opencv-contrib-python>=4.8

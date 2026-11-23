@@ -2,10 +2,10 @@
 module: "M 00"
 cycle: "I"
 title: "Setup & Environment"
-objective: "Know what the course needs and when, then set up Python on your own computer and prove that it works."
-description: "Modules 0 to 8 run in your browser. Set up Python 3.11 and a virtual environment for the exercises where you edit code."
+objective: "Find out what you need, then run your first script on your own computer."
+description: "Read and run the first exercises in your browser. Set up Python 3.11, an editor and a virtual environment for the exercises where you change code."
 framework: "hands-on"
-duration: "10–15 min"
+duration: "Browser 2 min / On your computer 20–30 min"
 published: 2025-10-27
 level: "beginner"
 load: "3 core concepts"
@@ -21,40 +21,33 @@ backLink:
   label: "Back to Curriculum"
 ---
 
-## Overview
+## What you need
 
-You may need less than you expect. In Modules 0 to 8, a lesson's Run button runs its script inside your browser, so reading and running need no install at all [1]. You need Python on your computer when you want to edit a script, which is what the Modify and Create exercises ask for, and later modules need more.
-
-| To do this | You need |
+| Where | What you need |
 |---|---|
-| Read any lesson; press Run in Modules 0 to 8 | A browser |
-| Edit and write scripts, in any module | Python and the core kit |
-| Module 10 | TouchDesigner as well |
-| Module 11 | The camera kit as well, and a webcam |
-| Module 12 | The model kit as well. A GPU helps a lot |
+| Workshops | A laptop with Chrome or Firefox ([details](/workshops)) |
+| Lessons in the browser | Nothing to install. Run the Quick start and Exercise 1 in Modules 0 to 8 [1] |
+| Lessons on your computer | Python 3.11, the core kit, an editor |
 
-<Figure
-  src="/lesson-media/Module_00_foundations_definitions/0.3_setup_environment/what_each_stage_needs.png"
-  alt="A chart with one row per tool across modules 0 to 12. The browser row covers modules 0 to 8, Python and the core kit cover all of them, TouchDesigner covers module 10, the camera kit module 11, and the model kit module 12."
-  caption="What each stage of the course asks for. Install a kit when you reach its module, not before. Later modules state what they need."
-  num={1}
-  role="diagram"
-/>
+Modules 10 to 12 add a few tools; see [Later modules](#later-modules).
 
-### Learning objectives
+- **Path A, in your browser, 2 min:** read and press Run. [Go to Path A](#in-your-browser)
+- **Path B, on your computer, 20–30 min:** change code, Module 9 and later. [Go to Path B](#on-your-computer)
+
+### You will
 
 <ol class="obj-list">
-  <li>Decide what you need to install now, and what can wait.</li>
-  <li>Create a virtual environment for the course, and say why it helps.</li>
-  <li>Install packages from a requirements file and check that they work.</li>
-  <li>Run a script on your own computer.</li>
+  <li>Decide what to install now and what can wait.</li>
+  <li>Make a virtual environment and say why it helps.</li>
+  <li>Install packages from a requirements file.</li>
+  <li>Run a script on your computer and find its image.</li>
 </ol>
 
-## Quick start — try it on this page <a id="quick-start"></a>
+## In your browser
 
-Press Run. This script reports its Python version and makes an image, with nothing installed.
+Press Run. The script prints its Python version and saves an image.
 
-<CodeBlock lang="python" file="0.3_quick_start.py">
+<CodeBlock lang="python" file="0.3_quick_start.py" run>
 ```python
 import sys
 
@@ -72,34 +65,63 @@ print("Saved first_image.png")
 ```
 </CodeBlock>
 
-<Download href="/lesson-media/Module_00_foundations_definitions/0.3_setup_environment/0.3_quick_start.py" label="0.3_quick_start.py — this script" />
+The first press can take up to a minute while the page loads its own Python (3.14).
 
-The first press takes a few seconds while your browser fetches Python. That copy of Python belongs to the page, so the version it prints may be newer than the 3.11 you would install below. If all you want for now is to read and run, you can stop here and go on to [lesson 1.1.1](/lessons/1.1.1).
+Run is on the Quick start and Exercise 1 of each lesson in Modules 0 to 8. Modify and Create need Path B.
 
-## Part 1 — Install Python 3.11 <a id="part-1"></a>
+Only reading and running for now? Go on to [lesson 1.1.1](/lessons/1.1.1).
 
-The course's scripts are tested on Python 3.11, and every kit below installs on it. Version 3.11.9 is the last 3.11 release with installers for Windows and macOS [2], and 3.11 is due to receive security fixes until about October 2027 [3].
+## On your computer
 
-1. Open the [Python 3.11.9 download page](https://www.python.org/downloads/release/python-3119/) and pick the installer for your system. The page points you to newer 3.11 releases, but those come as source code only, so stay on 3.11.9.
-2. On Windows, tick **Add python.exe to PATH** on the installer's first screen.
-3. On Linux, use your package manager or a version manager such as pyenv, since this release offers no Linux installer. Debian and Ubuntu may also need the `python3.11-venv` package for the next step.
-4. Open a new terminal (PowerShell on Windows, Terminal on macOS) and check the version with `py -3.11 --version` on Windows or `python3.11 --version` on macOS and Linux.
+Five steps, done once, in a terminal: PowerShell on Windows, Terminal elsewhere.
 
-It should print a version starting with 3.11. You can keep other Python versions installed alongside it.
+### 1. Install Python 3.11
 
-## Part 2 — A folder and a virtual environment <a id="part-2"></a>
+The course is tested on 3.11.9, the last 3.11 with installers [2]. It gets security fixes until October 2027 [3].
 
-Packages installed into your computer's main Python can clash with other programs that rely on different versions. A virtual environment avoids that: it is a folder with its own Python and its own packages [4]. What you install for this course stays inside it, and if anything goes wrong you can delete the folder and start again.
+<Dropdown summary="Windows">
+
+1. Download the Windows installer from the [3.11.9 page](https://www.python.org/downloads/release/python-3119/).
+2. Tick **Add python.exe to PATH**, then Install Now.
+3. Check: `py -3.11 --version`
+
+Python install manager users: `py install 3.11` [12].
+
+</Dropdown>
+
+<Dropdown summary="macOS">
+
+1. Download and run the macOS installer from the [3.11.9 page](https://www.python.org/downloads/release/python-3119/).
+2. In Applications > Python 3.11, double-click **Install Certificates.command** [13].
+3. Check: `python3.11 --version`
+
+</Dropdown>
+
+<Dropdown summary="Linux">
+
+1. Check: `python3.11 --version`. Ubuntu 24.04 and later ship 3.12 or newer.
+2. Missing? [Install uv](https://docs.astral.sh/uv/getting-started/installation/), then run `uv python install 3.11` [15].
+3. If you installed python3.11 with apt (Debian 12), also install `python3.11-venv`.
+
+</Dropdown>
+
+### 2. Open an editor
+
+IDLE comes with the python.org installers, so you already have one [10]. VS Code is an alternative [11].
+
+### 3. Make a course folder and a virtual environment
+
+A virtual environment keeps the course's packages in one folder, apart from the rest of your computer [4].
 
 <Figure
   src="/lesson-media/Module_00_foundations_definitions/0.3_setup_environment/what_a_venv_keeps_apart.png"
   alt="A diagram of a computer containing the system Python, left alone, and a course folder. The course folder holds a .venv folder with its own Python and packages, next to your scripts and images."
-  caption="The course's packages stay in .venv, inside your course folder."
-  num={2}
+  caption="The course's packages stay in .venv."
+  num={1}
   role="diagram"
 />
 
-Run these once. On Windows, in PowerShell:
+<Dropdown summary="Windows">
 
 <CodeBlock lang="powershell">
 ```powershell
@@ -110,7 +132,17 @@ py -3.11 -m venv .venv
 ```
 </CodeBlock>
 
-On macOS or Linux:
+"Running scripts is disabled"? Run this once, then activate again [4]:
+
+<CodeBlock lang="powershell">
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+</CodeBlock>
+
+</Dropdown>
+
+<Dropdown summary="macOS">
 
 <CodeBlock lang="bash">
 ```bash
@@ -121,25 +153,28 @@ source .venv/bin/activate
 ```
 </CodeBlock>
 
-Your prompt now starts with `(.venv)`. Each time you open a new terminal, `cd` into the folder and run the last line again.
+</Dropdown>
 
-<Dropdown summary="Windows says running scripts is disabled">
+<Dropdown summary="Linux">
 
-PowerShell blocks scripts by default on some computers. Python's documentation gives this command, which allows local scripts for your user account [4]. Run it once, then activate again:
-
-<CodeBlock lang="powershell">
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+<CodeBlock lang="bash">
+```bash
+mkdir pixels2genai
+cd pixels2genai
+python3.11 -m venv .venv
+source .venv/bin/activate
 ```
 </CodeBlock>
 
 </Dropdown>
 
-## Part 3 — Install what you need <a id="part-3"></a>
+Your prompt now starts with `(.venv)`. In each new terminal, `cd` to the folder and run the last line again.
 
-A requirements file lists packages for pip to install in one go [5]. Download the core kit, move the file from your Downloads folder into `pixels2genai`, then run the command below with `(.venv)` showing. It downloads about 125 MB, so allow a few minutes.
+### 4. Install the core kit
 
-<Download href="/lesson-media/Module_00_foundations_definitions/0.3_setup_environment/0.3_requirements-core.txt" label="0.3_requirements-core.txt — core kit" />
+Download the core kit into `pixels2genai`, then install it (about 130 MB) [5]:
+
+<Download href="/lesson-media/Module_00_foundations_definitions/0.3_setup_environment/0.3_requirements-core.txt" label="0.3_requirements-core.txt (core kit)" />
 
 <CodeBlock lang="bash">
 ```bash
@@ -147,37 +182,58 @@ python -m pip install -r 0.3_requirements-core.txt
 ```
 </CodeBlock>
 
-That covers NumPy for arrays [6], Pillow for images [7], and the other packages the scripts in Modules 0 to 10 import. Leave the rest until you reach their modules:
+It holds NumPy [6], Pillow [7] and the rest of what Modules 0 to 10 use.
 
-- **Module 10:** [TouchDesigner](https://derivative.ca/download). Its free Non-Commercial licence allows learning work, with a resolution limit; check the current terms on Derivative's page [8].
-- **Module 11:** the camera kit, for lessons that read a webcam.
-- **Module 12:** the model kit, which is large. For an NVIDIA GPU, use the [PyTorch selector](https://pytorch.org/get-started/locally/) in place of this file [9].
+### 5. Run it on your computer
 
-<Download href="/lesson-media/Module_00_foundations_definitions/0.3_setup_environment/0.3_requirements-camera.txt" label="0.3_requirements-camera.txt — camera kit" />
+Download the Quick start script into the folder and run it:
 
-<Download href="/lesson-media/Module_00_foundations_definitions/0.3_setup_environment/0.3_requirements-models.txt" label="0.3_requirements-models.txt — model kit" />
+<Download href="/lesson-media/Module_00_foundations_definitions/0.3_setup_environment/0.3_quick_start.py" label="0.3_quick_start.py" />
 
-If something goes wrong, these are the usual causes:
+<CodeBlock lang="bash">
+```bash
+python 0.3_quick_start.py
+```
+</CodeBlock>
 
-| What you see | What it means | What to do |
-|---|---|---|
-| `python` or `py` is not recognised | Python is not on your PATH | Run the installer again, choose **Modify**, and on Advanced Options tick **Add Python to environment variables** |
-| `No module named numpy` | The environment is not active | Check for `(.venv)`, then activate it |
-| `No such file or directory` | The file or the terminal is in another folder | Move the file into `pixels2genai`, then `cd` there |
-| A package will not install | Often the wrong Python version | Run `python --version` with `(.venv)` showing; it should say 3.11 |
+You should see this (your NumPy version may differ):
+
+<CodeBlock lang="text">
+```text
+Python 3.11.9, NumPy 2.4.6
+Saved first_image.png
+```
+</CodeBlock>
+
+Open `first_image.png` in the folder. Scripts save images where the terminal is, and need their input files next to them.
+
+### If something goes wrong
+
+| You see | Do this |
+|---|---|
+| `python` is not recognised | Rerun the installer, choose Modify, tick Add Python to environment variables |
+| `No module named numpy` | Activate `.venv` |
+| `No such file or directory` | Move the file into `pixels2genai` and `cd` there |
+| A package will not install | Check `python --version` says 3.11 |
+| `CERTIFICATE_VERIFY_FAILED` (macOS) | Run Install Certificates.command |
+
+## Later modules
+
+Install these when you get there.
+
+- **Module 10:** [TouchDesigner](https://derivative.ca/download), free Non-Commercial licence, Windows or macOS [8].
+- **Module 11:** the [camera kit](/lesson-media/Module_00_foundations_definitions/0.3_setup_environment/0.3_requirements-camera.txt) and a webcam.
+- **Module 12:** the [model kit](/lesson-media/Module_00_foundations_definitions/0.3_setup_environment/0.3_requirements-models.txt), or the [PyTorch selector](https://pytorch.org/get-started/locally/) for an NVIDIA GPU [9]. No GPU? Train on Google Colab [14]. Some exercises need a free Kaggle or Hugging Face account and extra packages, such as `pip install diffusers transformers accelerate peft safetensors`.
 
 ## Summary
 
 <Admonition title="Key takeaways">
 
-- Reading and pressing Run need only a browser in Modules 0 to 8. Editing scripts needs Python.
-- Keep the course in its own folder with its own `.venv`, and activate it each time you open a terminal.
-- Install kits when you reach their modules.
-- Scripts save images to the folder the terminal is in.
+- Reading and Run need a browser; changing code needs Python.
+- Activate `.venv` in each new terminal.
+- `python script.py` runs a script; its images land in that folder.
 
 </Admonition>
-
-You are ready for [lesson 1.1.1](/lessons/1.1.1), where those numbers become colours.
 
 ## References
 
@@ -192,5 +248,11 @@ You are ready for [lesson 1.1.1](/lessons/1.1.1), where those numbers become col
 <li><span class="tag">[7]</span> Clark, A., &amp; contributors. (n.d.). <em>Pillow documentation</em>. <a href="https://pillow.readthedocs.io/">https://pillow.readthedocs.io/</a></li>
 <li><span class="tag">[8]</span> Derivative. (n.d.). <em>TouchDesigner Non-Commercial</em>. <a href="https://derivative.ca/UserGuide/TouchDesigner_Non-Commercial">https://derivative.ca/UserGuide/TouchDesigner_Non-Commercial</a></li>
 <li><span class="tag">[9]</span> PyTorch Foundation. (n.d.). <em>Get started locally</em>. <a href="https://pytorch.org/get-started/locally/">https://pytorch.org/get-started/locally/</a></li>
+<li><span class="tag">[10]</span> Python Software Foundation. (n.d.). <em>IDLE</em>. Python documentation. <a href="https://docs.python.org/3.11/library/idle.html">https://docs.python.org/3.11/library/idle.html</a></li>
+<li><span class="tag">[11]</span> Microsoft. (n.d.). <em>Getting started with Python in VS Code</em>. Visual Studio Code documentation. <a href="https://code.visualstudio.com/docs/python/python-tutorial">https://code.visualstudio.com/docs/python/python-tutorial</a></li>
+<li><span class="tag">[12]</span> Python Software Foundation. (n.d.). <em>Using Python on Windows</em>. Python documentation. <a href="https://docs.python.org/3/using/windows.html">https://docs.python.org/3/using/windows.html</a></li>
+<li><span class="tag">[13]</span> Python Software Foundation. (n.d.). <em>Using Python on macOS</em>. Python documentation. <a href="https://docs.python.org/3/using/mac.html">https://docs.python.org/3/using/mac.html</a></li>
+<li><span class="tag">[14]</span> Google. (n.d.). <em>Frequently asked questions</em>. Google Colab. <a href="https://research.google.com/colaboratory/faq.html">https://research.google.com/colaboratory/faq.html</a></li>
+<li><span class="tag">[15]</span> Astral. (n.d.). <em>Installing and managing Python</em>. uv documentation. <a href="https://docs.astral.sh/uv/guides/install-python/">https://docs.astral.sh/uv/guides/install-python/</a></li>
 </ol>
 </section>
