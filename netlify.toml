@@ -32,6 +32,22 @@
   to = "/lessons/8.3.1"
   status = 301
 
+# Crawlers and people often try /sitemap.xml first; Astro writes
+# /sitemap-index.xml, so point the conventional address at it (GG-6).
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitemap-index.xml"
+  status = 301
+
+# The default Netlify address serves a duplicate of the whole site; send it
+# to the real domain so search engines see one copy (GG-8). Matches only the
+# production host, so deploy previews (<id>--pixels2genai.netlify.app) still work.
+[[redirects]]
+  from = "https://pixels2genai.netlify.app/*"
+  to = "https://pixels2genai.art/:splat"
+  status = 301
+  force = true
+
 # Security headers applied site-wide. CSP is intentionally deferred until
 # fonts are self-hosted and inline-script hashes can be enumerated.
 [[headers]]
