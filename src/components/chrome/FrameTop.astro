@@ -37,7 +37,7 @@ const navItems = [
 
 <header class="frame-top">
   <canvas class="octo-canvas" aria-hidden="true"></canvas>
-  <a href="/" class="mark" aria-label="Pixels2GenAI — home">
+  <a href="/" class="mark" aria-label="Pixels2GenAI home">
     <svg class="octo" viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true">
       <g class="frame-a" fill="#F4669A">
         <rect x="5" y="0" width="4" height="1"/>
@@ -143,7 +143,7 @@ const navItems = [
       target="_blank"
       rel="noopener"
       aria-label={stars !== null
-        ? `Pixels2GenAI on GitHub — ${stars} ${stars === 1 ? 'star' : 'stars'}`
+        ? `Pixels2GenAI on GitHub: ${stars} ${stars === 1 ? 'star' : 'stars'}`
         : 'Pixels2GenAI on GitHub'}
     >
       <span class="gh-cell">
@@ -204,9 +204,9 @@ const navItems = [
     document.querySelectorAll('.gh-count').forEach((el) => { el.textContent = fmt; });
     document.querySelectorAll('.colo-count').forEach((el) => { el.textContent = fmt; });
     document.querySelector('.gh-link')
-      ?.setAttribute('aria-label', `Pixels2GenAI on GitHub — ${label}`);
+      ?.setAttribute('aria-label', `Pixels2GenAI on GitHub: ${label}`);
     document.querySelector('.colo-link')
-      ?.setAttribute('aria-label', `Star Pixels2GenAI on GitHub — currently ${label}`);
+      ?.setAttribute('aria-label', `Star Pixels2GenAI on GitHub, currently ${label}`);
   };
 
   try {

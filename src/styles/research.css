@@ -1,129 +1,7 @@
 /* ============================================================
-   /research PAGE — composes on top of lesson-layout.css and
-   prose.css. The page lives ABOVE the cycle layer of the
-   curriculum, so it carries the neutral violet accent (--c3)
-   via --accent rather than setting data-cycle on .page.
-
-   Layered on:
-     - lesson-layout.css → .page two-column grid + sticky .col-right
-     - prose.css         → .lesson typography + side-rail markers
-   This file only adds:
-     - .research-head (page hero)
-     - .research-colophon
+   /research page: the colophon block. The page head, section heads and
+   cards are in page-anatomy.css and research-summary.css.
    ============================================================ */
-
-/* ---------- Page hero ---------- */
-.research-head {
-  padding-bottom: 36px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 8px;
-}
-
-.research-head .research-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-family: var(--mono);
-  font-size: max(11px, var(--fs-min));
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--fg-3);
-  margin-bottom: 22px;
-}
-
-.research-head .research-eyebrow .dot {
-  width: 5px;
-  height: 5px;
-  background: var(--accent);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.research-main.lesson h1 {
-  font-size: calc(58px * var(--t-scale));
-  line-height: 1.02;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  margin: 0 0 26px;
-  max-width: 22ch;
-  text-wrap: balance;
-}
-
-.research-main.lesson h1 em {
-  font-style: italic;
-  color: var(--accent);
-  font-weight: 500;
-}
-
-.research-lede {
-  font-family: var(--serif);
-  font-size: calc(21px * var(--t-scale));
-  line-height: 1.55;
-  font-style: italic;
-  color: var(--fg);
-  margin: 0 0 32px;
-  max-width: 60ch;
-  letter-spacing: -0.005em;
-  font-weight: 400;
-}
-
-/* Drop cap on the first letter of the lede. Warm yellow per the
-   editorial palette — used elsewhere only for eyebrows. */
-.research-lede::first-letter {
-  font-family: var(--serif);
-  font-style: normal;
-  font-size: 3em;
-  line-height: 0.85;
-  float: left;
-  margin: 6px 10px 0 0;
-  color: var(--highlight);
-  font-weight: 500;
-}
-
-.research-meta {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  margin: 0;
-}
-
-.research-meta > div {
-  background: var(--bg);
-  padding: 14px 16px;
-}
-
-.research-meta b {
-  font-family: var(--mono);
-  font-size: max(9px, var(--fs-min));
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--fg-3);
-  display: block;
-  margin-bottom: 6px;
-  font-weight: 500;
-}
-
-.research-meta span {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 15px;
-  color: var(--fg);
-  letter-spacing: -0.005em;
-}
-
-@media (max-width: 640px) {
-  .research-meta {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .research-main.lesson h1 {
-    font-size: calc(40px * var(--t-scale));
-  }
-  .research-lede {
-    font-size: calc(18px * var(--t-scale));
-  }
-}
 
 /* ---------- Colophon ---------- */
 .research-colophon {
@@ -267,14 +145,15 @@
 
 .docs-foot {
   font-family: var(--mono);
-  font-size: max(10px, var(--fs-min));
-  letter-spacing: 0.10em;
-  text-transform: uppercase;
+  font-size: max(11px, var(--fs-min));
+  letter-spacing: 0.04em;
+  line-height: 1.5;
   color: var(--fg-3);
   margin: 0;
   padding-top: 12px;
   border-top: 1px dashed var(--line);
 }
+.docs-foot a { color: var(--link); }
 
 @media (max-width: 900px) {
   .colophon-grid {
@@ -299,50 +178,6 @@
   .supervisors dd { margin-bottom: 4px; }
 }
 
-/* ---------- Section-level adjustments ----------
-   The lesson side-rail markers (prose.css :163-242) auto-apply to
-   sections wrapped by remarkSectionize. Two small overrides for the
-   research register: tighter top margin on the first section so the
-   lede doesn't feel orphaned, and a slightly larger h2 since this
-   page lives at a higher level than lessons. */
-.research-main.lesson .lesson-section:first-of-type {
-  margin-top: 56px;
-}
-
-.research-main.lesson .lesson-section > h2 {
-  font-size: calc(32px * var(--t-scale));
-  letter-spacing: -0.02em;
-}
-
-/* The numbered Roman prefix on each section heading — opt-in via
-   <h2><span class="rom">I</span> Title</h2> in MDX. Lives in this
-   file so it doesn't pollute the lesson scope. */
-.research-main.lesson .lesson-section > h2 .rom {
-  font-family: var(--mono);
-  font-style: normal;
-  font-size: max(10px, var(--fs-min));
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent-soft);
-  background: var(--bg-warm-2);
-  padding: 3px 8px;
-  border: 1px solid var(--line-warm-2);
-  font-weight: 500;
-  margin-right: 14px;
-  vertical-align: middle;
-  position: relative;
-  top: -3px;
-}
-
-/* Inline em treatment specific to research prose — make em's a touch
-   more present than they are in lessons (the research register leans
-   on italicised numbers and concepts). */
-.research-main.lesson p em.lit {
-  font-family: var(--serif);
-  font-style: italic;
-  color: var(--accent);
-  font-weight: 500;
-}
 /* ---------- Phone set (BLD-33) ---------- */
 @media (max-width: 640px) {
   /* M-16: the PDF and download links reach 44 px. */

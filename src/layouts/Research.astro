@@ -4,6 +4,7 @@ import Footer from '@/components/chrome/Footer.astro';
 import ResearchHead from '@/components/research/ResearchHead.astro';
 import '@/styles/prose.css';
 import '@/styles/lesson-layout.css';
+import '@/styles/page-anatomy.css';
 import '@/styles/research.css';
 import '@/styles/research-summary.css';
 
@@ -42,7 +43,7 @@ const articleJsonLd = {
   inLanguage: 'en',
   // Canonical form: build.format:'file' leaves .html on Astro.url.pathname.
   url: new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site).href.replace(/\/$/, ''),
-  image: new URL('/og/home.png', Astro.site).href,
+  image: new URL('/og/research.jpg', Astro.site).href,
   ...(f.datePublished ? { datePublished: f.datePublished } : {}),
   ...(f.dateModified ? { dateModified: f.dateModified } : {}),
 };
@@ -52,9 +53,10 @@ const articleJsonLd = {
   title={f.title}
   description={f.description ?? f.lede.slice(0, 160)}
   jsonLd={articleJsonLd}
+  ogImage="/og/research.jpg"
 >
-  <main id="main-content" class="research-page rs">
-    <article class="lesson research-main rs-main">
+  <main id="main-content" class="research-page rs pa">
+    <div class="research-main rs-main">
       <ResearchHead
         eyebrow={f.eyebrow ?? '§ Research · Pilot study'}
         headline={f.headline}
@@ -63,7 +65,7 @@ const articleJsonLd = {
         meta={f.meta}
       />
       <slot />
-    </article>
+    </div>
   </main>
 
   <Footer />

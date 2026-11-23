@@ -1,0 +1,22 @@
+---
+/**
+ * Section head for /research, the home anatomy: "§ n · label" on the left,
+ * a serif title (optional italic tail) and a one-line description on the right.
+ */
+interface Props {
+  num: number;
+  label: string;
+  title: string;
+  titleEm?: string;
+  desc?: string;
+}
+const { num, label, title, titleEm, desc } = Astro.props;
+---
+
+<div class="pa-head">
+  <div class="pa-num">§ {num} · <span>{label}</span></div>
+  <div>
+    <h2 class="pa-title">{title}{titleEm && <> <em>{titleEm}</em></>}</h2>
+    {desc && <p class="pa-desc">{desc}</p>}
+  </div>
+</div>

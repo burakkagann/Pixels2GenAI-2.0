@@ -1,8 +1,12 @@
 ---
 /**
- * RS-11 (19 Nov): page head for /research: eyebrow, title, a short lede, two
- * thesis buttons and four facts. All text comes from research.mdx frontmatter.
+ * /research page head (MK-RS, 20 Nov): eyebrow, title, a short lede and two thesis
+ * buttons on the left; the four facts in a framed card on the right, as on the
+ * home sections. Text comes from research.mdx frontmatter; the frame's head line
+ * comes from PILOT.
  */
+import { PILOT } from '@/data/site/research';
+
 interface Props {
   eyebrow: string;
   headline: string;
@@ -14,25 +18,29 @@ interface Props {
 const { eyebrow, headline, headlineEm, lede, meta } = Astro.props;
 ---
 
-<header class="research-head">
-  <div class="research-eyebrow">
-    <span class="dot" aria-hidden="true"></span>
-    <span>{eyebrow}</span>
-  </div>
-
-  <h1>
-    {headline}
-    {headlineEm && <> <em>{headlineEm}</em></>}
-  </h1>
-
-  <p class="research-lede">{lede}</p>
-
-  <div class="rs-ctas">
-    <a class="btn btn-pri" href="/research/thesis.pdf">Read the thesis (PDF) →</a>
-    <a class="btn btn-sec" href="/research/evaluation-summary.pdf">Evaluation summary (PDF)</a>
-  </div>
-
-  <div class="research-meta">
-    {meta.map((m) => <div><b>{m.label}</b><span>{m.value}</span></div>)}
+<header class="pa-sec rs-top">
+  <div class="pa-hero">
+    <div>
+      <p class="pa-eyebrow">{eyebrow}</p>
+      <h1 class="pa-h1">
+        {headline}
+        {headlineEm && <> <em>{headlineEm}</em></>}
+      </h1>
+      <p class="pa-lede">{lede}</p>
+      <div class="pa-actions">
+        <a class="btn btn-pri" href="/research/thesis.pdf">Read the thesis (PDF) →</a>
+        <a class="btn btn-sec" href="/research/evaluation-summary.pdf">Evaluation summary (PDF)</a>
+      </div>
+    </div>
+    <div>
+      <div class="pa-arch">
+        <div class="pa-arch-head"><b>Pilot · {PILOT.date}</b><span>{PILOT.learners} learners · {PILOT.lessons} lessons · 1 day</span></div>
+        <div class="pa-arch-body">
+          <dl class="pa-dl">
+            {meta.map((m) => (<><dt>{m.label}</dt><dd>{m.value}</dd></>))}
+          </dl>
+        </div>
+      </div>
+    </div>
   </div>
 </header>

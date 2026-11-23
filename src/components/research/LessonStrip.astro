@@ -1,0 +1,66 @@
+---
+/**
+ * /research § 1 (MK-RS, 20 Nov): workload per lesson. A line over the six pilot
+ * lessons, then six one-photo cards in curriculum-path inks. On phones the line
+ * is hidden and each card carries its own bar. Values: thesis Table 5.4, p. 68.
+ */
+import { WORKSHOPS } from '@/data/site/workshops';
+import { PILOT_WORKLOAD } from '@/data/site/research';
+import { thesisHref } from '@/lib/thesisLink';
+
+const mods = WORKSHOPS[0].modules;
+const lessons = PILOT_WORKLOAD.map((w) => {
+  const m = mods.find((x) => x.idx === w.idx);
+  if (!m?.card) throw new Error(`LessonStrip: no card for ${w.idx}`);
+  const ink = { foundations: 'f-c1', ml: 'f-c2', genai: 'f-c3' }[m.card.band];
+  return { ...w, title: m.card.title, image: m.card.image, ink, label: w.workload.toFixed(1) };
+});
+
+// Chart scale 6 to 12 on a 100 x 100 plane; x = centre of each of the six columns.
+const LO = 6, HI = 12;
+const y = (v: number) => 100 - ((v - LO) / (HI - LO)) * 100;
+const x = (i: number) => ((i + 0.5) / lessons.length) * 100;
+const points = lessons.map((l, i) => `${x(i)},${y(l.workload)}`).join(' ');
+const plain = (s: string) => s.replace(/­/g, "");
+const summary = `Overall workload per lesson, out of 20: ${lessons.map((l) => `${plain(l.title)} ${l.label}`).join(', ')}.`;
+---
+
+<div class="pa-arch">
+  <div class="pa-arch-head"><b>Workload per lesson</b><span>NASA-TLX, 1 to 20 · 9 learners</span></div>
+  <div class="pa-arch-body pa-chart-wrap">
+    <div class="pa-chart" role="img" aria-label={summary}>
+      <div class="pa-chart-in">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {[8, 10, 12].map((g) => <line class="grid" x1="0" x2="100" y1={y(g)} y2={y(g)} />)}
+          <polyline points={points} />
+        </svg>
+        {[8, 10, 12].map((g) => <span class="pa-yl" style={`top:${y(g)}%`}>{g}</span>)}
+        {lessons.map((l, i) => (
+          <>
+            <span class={`pa-pt ${l.ink}${l.start === 'theory' ? ' theory' : ''}`} style={`left:${x(i)}%;top:${y(l.workload)}%`}></span>
+            <span class="pa-pv" style={`left:${x(i)}%;top:${y(l.workload)}%`}>{l.label}</span>
+          </>
+        ))}
+      </div>
+    </div>
+    <div class="pa-lessons">
+      {lessons.map((l) => (
+        <article class="pa-card pa-mini">
+          <div class={`pa-strip ${l.ink}`}><span class="t">{l.idx}</span></div>
+          <img src={l.image} alt={`${plain(l.title)}: one photo through the lesson's technique.`} width="720" height="450" loading="lazy" />
+          <div class="pa-mini-body">
+            <b>{plain(l.title)}</b>
+            <span class="k">{l.start === 'code' ? <><span class="nw">Hands-On</span> Discovery</> : <>Conceptual <span class="nw">Deep-Dive</span></>}</span>
+            <span class="sr-only">Workload {l.label} of 20.</span>
+            <div class="pa-wl" aria-hidden="true">
+              <span class="k">Workload {l.label}</span>
+              <div class="pa-wl-track"><div class={`pa-wl-fill ${l.ink}`} style={`width:${(l.workload / 20) * 100}%`}></div></div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="pa-legend"><span><i class="r"></i><span class="nw">Hands-On</span> Discovery</span><span><i class="s"></i>Conceptual <span class="nw">Deep-Dive</span></span><span>Colour shows the curriculum path, as on the workshop cards</span></div>
+    <p class="pa-src">Source: thesis <a href={thesisHref(68)}>§5.3, Table 5.4, p. 68</a></p>
+  </div>
+</div>

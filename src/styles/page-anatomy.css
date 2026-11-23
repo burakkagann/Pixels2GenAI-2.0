@@ -1,0 +1,153 @@
+/* Shared page anatomy for /exhibitions/2026-03 and /research (cohesion mock-up MK-EX3 / MK-RS, 20 Nov): the home section head, workshop-brand cards with ink strips,
+   date tiles, facts frame, sticky tabs. Site tokens only. Pixels2GenAI Project. */
+.pa { --bw: 3px; --sh: 6px; color: var(--fg); }
+@media (max-width: 640px) { .pa { --bw: 2px; --sh: 4px; } }
+.pa * { box-sizing: border-box; }
+.pa img { display: block; max-width: 100%; }
+.pa-sec { padding-block: 64px; padding-inline: max(var(--pad-x), calc((100% - var(--maxw)) / 2 + var(--pad-x))); }
+.pa-band { background: var(--band); }
+.pa-rule { border-top: 1px solid var(--line); }
+/* home section head */
+.pa-head { display: grid; grid-template-columns: 200px minmax(0,1fr); gap: 40px; align-items: baseline; margin-bottom: 32px; }
+.pa-num { font-family: var(--mono); font-size: max(11px, var(--fs-min)); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-2); }
+.pa-num span { color: var(--fg-3); }
+.pa-title { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.5vw, 52px); line-height: 1.02; letter-spacing: -.02em; margin: 0 0 12px; max-width: 22ch; text-wrap: balance; }
+.pa-title em { color: var(--fg-2); }
+.pa-desc { font-family: var(--serif); font-size: 18px; line-height: 1.55; color: var(--fg-2); max-width: 60ch; margin: 0; }
+@media (max-width: 720px) { .pa-head { grid-template-columns: 1fr; gap: 12px; } .pa-num { display: flex; gap: 14px; align-items: center; } .pa-num::after { content: ""; flex: 1; height: 1px; background: var(--line); } }
+@media (max-width: 480px) { .pa-title { font-size: 28px; } .pa-desc { font-size: 16px; } .pa-sec { padding-block: 44px; } }
+/* page head */
+.pa-h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 76px); line-height: 1; letter-spacing: -.02em; margin: 14px 0 18px; text-wrap: balance; }
+.pa-h1 em { color: var(--fg-2); }
+.pa-h1.blue em { color: var(--c2); }
+.pa-eyebrow { font-family: var(--mono); font-size: max(11px, var(--fs-min)); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-2); }
+.pa-lede { font-family: var(--serif); font-size: 19px; line-height: 1.55; color: var(--fg-2); max-width: 54ch; margin: 0 0 22px; }
+.pa-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 56px; align-items: start; }
+@media (max-width: 900px) { .pa-hero { grid-template-columns: 1fr; gap: 32px; } .pa-lede { font-size: 17px; } }
+.pa-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+/* archive frame (home sections 2-4) */
+.pa-arch { border: 1px solid var(--line); background: var(--bg-2); }
+.pa-arch-head { display: flex; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; padding: 10px 22px; border-top: 2px solid var(--fg); border-bottom: 1px solid var(--line); background: var(--bg-2); font-family: var(--mono); font-size: max(11px, var(--fs-min)); letter-spacing: .14em; text-transform: uppercase; }
+.pa-arch-head b { font-weight: 400; letter-spacing: .22em; }
+.pa-arch-head span { color: var(--fg-3); }
+.pa-arch-body { padding: 22px; }
+@media (max-width: 640px) { .pa-arch-head, .pa-arch-body { padding-inline: 14px; } }
+/* facts */
+.pa-dl { display: grid; grid-template-columns: 110px minmax(0,1fr); gap: 8px 18px; margin: 0; font-family: var(--serif); font-size: 15px; line-height: 1.45; }
+.pa-dl dt { font-family: var(--mono); font-size: max(11px, var(--fs-min)); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-3); padding-top: 3px; }
+.pa-dl dd { margin: 0; color: var(--fg); }
+@media (max-width: 480px) { .pa-dl { grid-template-columns: 1fr; gap: 2px; } .pa-dl dd { margin-bottom: 8px; } }
+/* date tiles (workshop cards) */
+.pa-dates { display: flex; flex-wrap: wrap; gap: 16px 28px; margin: 6px 0 22px; }
+.pa-date { display: flex; align-items: center; gap: 12px; }
+.pa-tile { width: 52px; border: 2px solid var(--frame); background: var(--card); box-shadow: 3px 3px 0 var(--depth); text-align: center; font-family: var(--mono); padding: 4px 0 5px; }
+.pa-tile small { display: block; font-size: 10px; letter-spacing: .1em; color: var(--fg-3); }
+.pa-tile b { display: block; font-family: var(--sans); font-weight: 800; font-size: 22px; line-height: 1.05; }
+.pa-date-text { font-family: var(--mono); font-size: max(11px, var(--fs-min)); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); line-height: 1.5; }
+.pa-date-text b { color: var(--fg); font-weight: 600; }
+/* card (workshop card anatomy) */
+.pa-card { background: var(--card); border: var(--bw) solid var(--frame); box-shadow: var(--sh) var(--sh) 0 var(--depth); min-width: 0; }
+.pa-strip { display: flex; align-items: baseline; gap: 12px; padding: 10px 16px; background: var(--fill, var(--fg)); color: var(--on-fill, var(--bg)); border-bottom: var(--bw) solid var(--frame); }
+.pa-strip h3, .pa-strip .t { margin: 0; font-family: var(--sans); font-weight: 800; font-size: 22px; letter-spacing: -.01em; line-height: 1.05; }
+.pa-strip .m { margin-left: auto; font-family: var(--mono); font-size: max(10px, var(--fs-min)); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; opacity: .92; }
+.f-ink { --fill: var(--fg); --on-fill: var(--bg); }
+.f-c1 { --fill: var(--c1); --on-fill: var(--bg); }
+.f-c2 { --fill: var(--c2); --on-fill: var(--bg); }
+.f-c3 { --fill: var(--c3); --on-fill: var(--bg); }
+.f-studio { --fill: var(--studio); --on-fill: var(--bg); }
+[data-theme="light"] .f-studio { --on-fill: var(--fg); }
+/* MK-EX3: in dark the ink strips take --bg-4 with paper text, so five bright bars do not outshine the art. Light is unchanged. */
+:root:not([data-theme="light"]) .pa .f-ink { --fill: var(--bg-4); --on-fill: var(--fg); }
+.f-grey { --fill: var(--fg-3); --on-fill: var(--bg); }
+.pa-card-body { padding: 18px; }
+.pa-small { font-family: var(--serif); font-size: 15px; line-height: 1.45; color: var(--fg-2); margin: 0 0 14px; max-width: 62ch; }
+.pa-src { font-family: var(--mono); font-size: max(11px, var(--fs-min)); color: var(--fg-3); letter-spacing: .04em; margin: 12px 0 0; }
+.pa-src a { color: var(--link); }
+.pa-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border: 2px solid var(--frame); background: var(--card); color: var(--fg); font-family: var(--mono); font-size: max(10px, var(--fs-min)); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; line-height: 1.2; }
+.pa-chip.fill { background: var(--fill); color: var(--on-fill); }
+.pa-chip.yellow { background: var(--action-yellow); color: var(--on-action-bright); border-color: var(--on-action-bright); }
+/* print strip (EX-V1) */
+.pa-series { display: grid; gap: 36px; }
+.pa-strip-row { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 0; align-items: start; }
+.pa-strip-row.short { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pa-step { position: relative; padding-right: 30px; min-width: 0; }
+.pa-strip-row:not(.short) .pa-step.arrow::after { content: "\2192"; position: absolute; right: 7px; top: 34%; font-family: var(--mono); font-size: 16px; color: var(--fg-3); }
+.pa-mat { background: var(--mat); padding: 8px; border: 2px solid var(--frame); }
+.pa-mat img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.pa-op { margin-top: 8px; font-family: var(--mono); font-size: max(11px, var(--fs-min)); color: var(--fg-2); line-height: 1.4; }
+.pa-op b { display: block; color: var(--fg); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.pa-curve { display: block; width: 100%; height: 34px; margin-top: 6px; }
+.pa-curve path { fill: none; stroke: var(--fg); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.pa-curve line { stroke: var(--line-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pa-ser-body { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 28px; padding: 18px; }
+@media (max-width: 900px) { .pa-ser-body { grid-template-columns: 1fr; gap: 14px; } }
+@media (max-width: 640px) {
+  .pa-strip-row, .pa-strip-row.short { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px 0; }
+  .pa-step { padding-right: 12px; } .pa-step:nth-child(2n) { padding-right: 0; }
+  .pa-step.arrow::after { display: none; }
+  .pa-strip { flex-wrap: wrap; } .pa-strip .m { white-space: normal; margin-left: 0; }
+  .pa-strip h3, .pa-strip .t { font-size: 18px; }
+  .pa-ser-body { padding: 14px; }
+}
+/* pending slots (room for BLD-230) */
+.pa-slot { border: 2px dashed var(--frame); background: var(--bg); display: grid; place-items: center; aspect-ratio: 1; padding: 10px; text-align: center; font-family: var(--mono); font-size: max(11px, var(--fs-min)); color: var(--fg-3); letter-spacing: .06em; }
+.pa-slot b { display: block; color: var(--fg); font-weight: 600; margin-bottom: 4px; }
+/* live */
+.pa-live { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px; }
+@media (max-width: 900px) { .pa-live { grid-template-columns: 1fr; gap: 24px; } }
+.pa-live .pa-mat img { aspect-ratio: 16/10; }
+.pa-live .pa-slot { aspect-ratio: 16/10; }
+.pa-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 12px; font-family: var(--mono); font-size: max(11px, var(--fs-min)); letter-spacing: .12em; text-transform: uppercase; }
+.pa-links a { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
+/* people */
+.pa-people { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+@media (max-width: 900px) { .pa-people { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+.pa-person { border: 2px solid var(--frame); background: var(--card); padding: 10px 12px; box-shadow: 3px 3px 0 var(--depth); font-family: var(--serif); font-size: 15px; min-width: 0; }
+.pa-person small { display: block; font-family: var(--mono); font-size: max(10px, var(--fs-min)); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-3); margin-top: 2px; }
+.pa-poster { display: block; border: var(--bw) solid var(--frame); box-shadow: var(--sh) var(--sh) 0 var(--depth); background: var(--mat); transform: rotate(1.5deg); max-width: 360px; margin-left: auto; }
+.pa-poster img { width: 100%; }
+@media (max-width: 900px) { .pa-poster { max-width: 240px; transform: rotate(-1.5deg); margin: 0 0 0 6px; } }
+/* workshop brand (S2 options) */
+.pa-ws-display { font-family: var(--sans); font-weight: 800; text-transform: uppercase; letter-spacing: -.02em; line-height: .95; margin: 0; }
+.pa-ws-h1 { font-size: clamp(44px, 7vw, 92px); margin: 18px 0 20px; }
+.pa-ws-h2 { font-size: clamp(34px, 5vw, 60px); }
+.pa-ws-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; margin-bottom: 32px; }
+.pa-ws-deck { font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.45; color: var(--fg-2); max-width: 44ch; margin: 0; }
+.pa-ws-top { border-top: var(--bw) solid var(--frame); }
+/* lesson strip (RS-V1) */
+.pa-chart { position: relative; height: 150px; margin: 0 0 14px; }
+.pa-chart-in { position: absolute; inset: 22px 0 0 0; }
+.pa-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pa-chart polyline { fill: none; stroke: var(--fg); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.pa-chart .grid { stroke: var(--line-2); stroke-width: 1; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+.pa-pt { position: absolute; transform: translate(-50%, -50%); width: 16px; height: 16px; border-radius: 50%; background: var(--fill, var(--fg)); outline: 2px solid var(--band); }
+.pa-pt.theory { border-radius: 1px; }
+.pa-pv { position: absolute; transform: translate(-50%, -100%); margin-top: -12px; font-family: var(--mono); font-size: max(12px, var(--fs-min)); font-weight: 600; color: var(--fg); }
+.pa-yl { position: absolute; right: 0; font-family: var(--mono); font-size: 10px; color: var(--fg-3); transform: translateY(-120%); }
+.pa-lessons { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 16px; }
+@media (max-width: 760px) { .pa-lessons { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; } }
+.pa-mini .pa-strip { padding: 6px 9px; }
+.pa-mini .pa-strip .t { font-size: 15px; }
+.pa-mini img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; border-bottom: var(--bw) solid var(--frame); }
+.pa-mini-body { padding: 8px 9px 10px; font-family: var(--serif); font-size: 13px; line-height: 1.35; }
+.pa-mini-body b { display: block; font-family: var(--sans); font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+.pa-mini-body .k { font-family: var(--mono); font-size: max(10px, var(--fs-min)); letter-spacing: .06em; text-transform: uppercase; color: var(--fg-3); }
+.nw { white-space: nowrap; }
+@media (max-width: 420px) { .pa-mini-body .k { letter-spacing: .02em; } .pa-mini-body { padding-right: 5px; } }
+@media (max-width: 760px) { .pa-mini-body { font-size: 12px; padding: 6px 7px 8px; } .pa-mini .pa-strip .t { font-size: 13px; } .pa-chart-wrap .pa-chart { display: none; } }
+.pa-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; font-family: var(--mono); font-size: max(11px, var(--fs-min)); color: var(--fg-2); letter-spacing: .06em; }
+.pa-legend i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; vertical-align: -1px; background: var(--fg); }
+.pa-legend i.r { border-radius: 50%; } .pa-legend i.s { border-radius: 1px; }
+/* phone variant of the workload: one bar per card */
+.pa-wl { display: none; }
+@media (max-width: 760px) {
+  .pa-wl { display: block; margin-top: 6px; }
+  .pa-wl-track { height: 8px; background: var(--bg-3); border: 1px solid var(--line-2); }
+  .pa-wl-fill { height: 100%; background: var(--fill, var(--fg)); }
+}
+
+.pa-ws-lead { font-size: 20px; max-width: 40ch; }
+.pa-sec[id] { scroll-margin-top: calc(var(--sticky-off) + 48px); }
+/* Workshop brand focus: 3 px outline, always visible. */
+.pa a:focus-visible, .pa button:focus-visible, .pa summary:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .pa * { transition: none !important; } }

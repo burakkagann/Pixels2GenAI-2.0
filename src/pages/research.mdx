@@ -2,7 +2,7 @@
 layout: '@/layouts/Research.astro'
 title: 'Research · DBR pilot study'
 description: 'Empirical findings from the design-based research pilot evaluating a visual-first NumPy-to-generative-AI curriculum. Nine participants, six modules, mixed-methods analysis. Cohen''s d = 1.615 on the conceptual instrument; ρ = −0.857 between prior experience and reported cognitive load.'
-eyebrow: '§ Research · Pilot study · 12 Feb 2026'
+eyebrow: '§ Research · Pilot study · 12 Feb 2026'
 headline: 'Evidence behind'
 headlineEm: 'the curriculum.'
 lede: >
@@ -17,7 +17,7 @@ meta:
 # Article schema metadata (edit freely — author name and dates feed JSON-LD).
 author: 'Burak Kağan'
 datePublished: '2026-03-01'
-dateModified: '2026-11-19'
+dateModified: '2026-11-20'
 ---
 
 import ResultCard from '@/components/research/ResultCard.astro';
@@ -26,22 +26,28 @@ import CorrChart from '@/components/research/CorrChart.astro';
 import NoteBox from '@/components/research/NoteBox.astro';
 import OpenOnHash from '@/components/research/OpenOnHash.astro';
 import Colophon from '@/components/research/Colophon.astro';
+import SectionHead from '@/components/research/SectionHead.astro';
+import LessonStrip from '@/components/research/LessonStrip.astro';
 import { PILOT, RQS } from '@/data/site/research';
 import { thesisHref } from '@/lib/thesisLink';
 
 export const one = (n) => n.toFixed(1);
 export const rqs = [
-  { id: 'rq1', status: 'yes', label: 'Answered', answer: 'Start a topic with code that makes an image. Theory-first works when a picture comes before the formula.', source: '§6.1, p. 87', page: 87 },
+  { id: 'rq1', status: 'yes', label: 'Answered', answer: 'Hands‑On Discovery: start a topic with code that makes an image. Conceptual Deep‑Dive works when a picture comes before the formula.', source: '§6.1, p. 87', page: 87 },
   { id: 'rq2', status: 'yes', label: 'Answered', answer: 'Workload rose and fell lesson by lesson. Beginners paid a higher cost for a similar gain.', source: '§6.2, p. 89', page: 89 },
   { id: 'rq3', status: 'no', label: 'Not tested', answer: 'The real-time lessons were not ready in time. The thesis argues it from the design only.', source: '§6.3, p. 90', page: 90 },
   { id: 'rq4-answer', status: 'part', label: 'Partly', answer: 'The 24-question test proved reliable, and self-rated understanding tracked workload. Creative work was not scored.', source: '§6.4, p. 91', page: 91 },
   { id: 'rq5', status: 'part', label: 'Partly', answer: 'Neural network questions rose, a sign of near transfer. Generative AI moved too little to say, and far transfer was not tested.', source: '§6.5, p. 92', page: 92 },
 ];
 
-<section class="rs-sec" id="findings">
+<section class="pa-sec pa-band pa-rule" id="day">
+  <SectionHead num={1} label="The day" title="Workload," titleEm="lesson by lesson." desc="Each lesson through one photo. The line is how hard it felt." />
+  <LessonStrip />
+</section>
+
+<section class="pa-sec pa-rule" id="findings">
   <span id="overview" aria-hidden="true"></span><span id="themes" aria-hidden="true"></span><span id="rq4" aria-hidden="true"></span>
-  <h2>Four results</h2>
-  <p class="rs-sub">Each card links to the page in the thesis.</p>
+  <SectionHead num={2} label="Results" title="Four results" desc="Each card links to the page in the thesis." />
   <div class="rs-cards">
     <ResultCard head="Learning" count={`${PILOT.paired} learners`} title="Did people learn in one day?" text={`All ${PILOT.paired} who took both tests scored higher. “I don’t know” answers fell from ${PILOT.idkBefore}% to ${PILOT.idkAfter}%.`} source="§5.2, p. 65–67" page={65}>
       <BarChart caption="Test score, out of 24" summary={`Average test score out of 24, ${PILOT.paired} learners: before ${one(PILOT.before)}, after ${one(PILOT.after)}.`} max={24} ticks={[0, 6, 12, 18, 24]} rows={[{ label: 'Before', value: PILOT.before, text: one(PILOT.before) }, { label: 'After', value: PILOT.after, text: one(PILOT.after), after: true, inside: true }]} />
@@ -49,29 +55,30 @@ export const rqs = [
     <ResultCard head="Experience" count="8 learners" title="Did beginners keep up?" text="Yes. Prior experience did not predict how much people learned. It did predict how hard the day felt: less experience, more effort." source="§5.5, p. 73–75" page={73}>
       <CorrChart gain={0.204} workload={-0.857} />
     </ResultCard>
-    <ResultCard head="Lesson format" count="6 lessons" title="Which lessons felt easier?" text="Lessons that start with code you run took less mental demand than lessons that start with theory. One theory-first lesson, Convolution, still got the best understanding rating." source="§5.4, p. 71–73" page={71}>
-      <BarChart caption="Mental demand, out of 20 (NASA-TLX)" summary="Average mental demand out of 20: lessons that start with code 9.7, lessons that start with theory 12.7." max={20} ticks={[0, 10, 20]} rows={[{ label: 'Code', value: 9.7, text: '9.7', after: true, inside: true }, { label: 'Theory', value: 12.7, text: '12.7', inside: true }]} />
+    <ResultCard head="Lesson format" count="6 lessons" title="Which lessons felt easier?" text="Hands‑On Discovery lessons, which start with code you run, took less mental demand than Conceptual Deep‑Dive lessons, which start with theory. One Conceptual Deep‑Dive lesson, Convolution, still got the best understanding rating." source="§5.4, p. 71–73" page={71}>
+      <BarChart caption="Mental demand, out of 20 (NASA-TLX)" summary="Average mental demand out of 20: Hands‑On Discovery lessons 9.7, Conceptual Deep‑Dive lessons 12.7." max={20} ticks={[0, 10, 20]} rows={[{ label: 'Hands-On', value: 9.7, text: '9.7', after: true, inside: true }, { label: 'Deep-Dive', value: 12.7, text: '12.7', inside: true }]} />
     </ResultCard>
-    <ResultCard head="Gaps" count="6 lessons · 1 day" title="Where did it fall short?" text="Generative AI moved least, and 56% of those answers were still “I don’t know”. 5 of 7 who gave feedback found the pace slightly fast or too fast." source="§5.2 and §5.7, p. 66, 82" page={66}>
+    <ResultCard head="Gaps" count="6 lessons · 1 day" title="Where did it fall short?" text="Generative AI moved least, and 56% of those answers were still “I don’t know”. 5 of 7 who gave feedback found the pace slightly fast or too fast." source="§5.2 and §5.7, p. 66–67, 82" page={66}>
       <BarChart caption="Generative AI questions, out of 6" summary="Average score on the generative AI questions out of 6: before 0.5, after 1.9." max={6} ticks={[0, 2, 4, 6]} rows={[{ label: 'Before', value: 0.5, text: '0.5' }, { label: 'After', value: 1.9, text: '1.9', after: true }]} />
     </ResultCard>
   </div>
 </section>
 
-<div class="rs-two">
-  <NoteBox id="next" head="What changes next" source="§6.8, §7.3" page={98} intro="The thesis recommends:" ordered items={['Fewer lessons per session, or two days instead of one.', 'Restoring the middle lessons (Modules 7 to 9) before generative AI.', 'A second test weeks later, to see what lasts.']} foot={{ href: '/workshops', label: 'The workshop series is the next cycle →' }} />
-  <NoteBox id="limits" head="Read with care" source="§6.7" page={95} items={['9 volunteers and no comparison group.', 'All tests on the same day; no one was tested again later.', 'One researcher built the lessons and coded every answer.']} foot={{ href: thesisHref(95), label: 'All limits in the thesis, p. 95–96 →' }} />
+<section class="pa-sec pa-band pa-rule" id="changes">
+<SectionHead num={3} label="Next" title="What changes" titleEm="next." desc="Each workshop tests the lessons again. Feedback on pace and understanding shapes the next version." />
+<div>
+  <NoteBox id="next" head="What changes next" source="§6.8, p. 97" page={97} intro="5 of 7 who gave feedback found the pace fast, and setup slowed beginners. So the workshop lessons changed:" ordered items={['Most run in the browser, nothing to install.', 'You make the finished piece first, then open it step by step.', 'Each step asks you to predict, change, write or fix code, and most are checked at once.']} foot={{ href: '/workshops', label: 'See the workshops →' }} />
 </div>
+</section>
 
-<section class="rs-sec" id="method">
-  <h2>How it was measured</h2>
+<section class="pa-sec pa-rule" id="method">
+  <SectionHead num={4} label="Method" title="How it was measured" />
   <div class="rs-how">
     <div><b>Test</b><span>24 questions, before and after the day.</span></div>
     <div><b>Workload</b><span>A NASA-TLX rating after each lesson.</span></div>
     <div><b>Exit tickets</b><span>Five short questions after each lesson.</span></div>
   </div>
   <p class="rs-src rs-src-after">Source: thesis <a href={thesisHref(35)}>§3.6, p. 35–37</a></p>
-</section>
 
 <details class="dropdown rs-more" id="questions">
   <summary>The five research questions</summary>
@@ -81,15 +88,17 @@ export const rqs = [
       {rqs.map((r, i) => (
         <li class="rs-rq" id={r.id}>
           <span class="tag">{RQS[i].tag}</span>
-          <div><h4>{RQS[i].gloss}</h4><p>{r.answer}</p></div>
+          <div><h3 class="rs-rq-h">{RQS[i].gloss}</h3><p>{r.answer}</p></div>
           <span class={`rs-status ${r.status}`}>{r.label}</span>
-          <p class="rs-src">Thesis <a href={thesisHref(r.page)}>{r.source}</a></p>
+          <p class="rs-src">Thesis <a href={thesisHref(r.page)} aria-label={`Thesis ${r.source}`}>{r.source}</a></p>
         </li>
       ))}
     </ol>
   </div>
 </details>
+</section>
 
-<div class="rs-thesis">
+<section class="pa-sec pa-band pa-rule" id="thesis">
+  <SectionHead num={5} label="Thesis" title="The full study" />
   <Colophon />
-</div>
+</section>

@@ -110,3 +110,17 @@ export const CYCLES: CycleEntry[] = [
     makes: 'GANs, VAEs, diffusion, your capstone',
   },
 ];
+
+/**
+ * Overall NASA-TLX workload per pilot lesson (group mean, scale 1 to 20) and how
+ * the lesson started. Values are thesis Table 5.4, p. 68; shown to one decimal.
+ * Order and ids follow the pilot lessons in workshops.ts.
+ */
+export const PILOT_WORKLOAD = [
+  { idx: '1.1.1', workload: 7.74, start: 'code' },
+  { idx: '1.2.2', workload: 10.94, start: 'code' },
+  { idx: '3.4.1', workload: 9.93, start: 'theory' },
+  { idx: '4.1.1', workload: 8.59, start: 'code' },
+  { idx: '9.1.1', workload: 10.7, start: 'theory' },
+  { idx: '12.3.1', workload: 10.67, start: 'theory' },
+] as const;

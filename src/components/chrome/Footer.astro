@@ -5,6 +5,7 @@
 // (open-source strip with the star button: StarStrip.astro, `.gs*`).
 import StarStrip from './StarStrip.astro';
 import { GITHUB_REPO } from '@/lib/github';
+import { thesisHref } from '@/lib/thesisLink';
 
 // The "Manual" links target sections on the landing page. On any other page an
 // in-page "#curriculum" anchor is dead, so prefix with "/" off-landing (mirrors
@@ -58,7 +59,7 @@ const prefix = Astro.url.pathname === '/' ? '' : '/';
         <li><a href="/research#rq4">Findings</a></li>
         <li><a href="/research#method">Method &amp; instruments</a></li>
         <li><a href="/research#themes">Themes</a></li>
-        <li><a href="/research#limits">Limitations</a></li>
+        <li><a href={thesisHref(95)}>Limitations</a></li>
         <li><a href="/research/thesis.pdf" download>Download thesis · PDF</a></li>
       </ul>
     </div>
