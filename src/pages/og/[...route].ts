@@ -2,9 +2,11 @@ import { WIRED_LESSONS } from '@/data/curriculum/subtopics';
 /**
  * Build-time Open Graph image generation.
  *
- * Emits a 1200×630 PNG per lesson plus a site-wide default, served at
- *   /og/home.png          → site card (landing, generic pages)
- *   /og/lessons/<slug>.png → per-lesson card
+ * Emits a 1200×630 JPEG per lesson plus a site-wide default, served at
+ *   /og/home.jpg          → site card (landing, generic pages)
+ *   /og/lessons/<slug>.jpg → per-lesson card
+ *   /og/workshops.jpg, /og/try.jpg, /og/research.jpg → page cards: the page's own
+ *     images (src/assets/og/, made by scripts/gen-og-page-bgs.mjs) under a dark title band
  *
  * Cards are rendered with astro-og-canvas (CanvasKit/WASM) at build time —
  * no runtime cost. Brand palette mirrors src/styles/tokens.css.
@@ -17,11 +19,26 @@ import { OGImageRoute } from 'astro-og-canvas';
 const lessons = await getCollection('lessons', ({ id }) => WIRED_LESSONS.has(id));
 
 // One entry per generated image. Keys become the URL path under /og/.
-const pages: Record<string, { title: string; description: string }> = {
+const pages: Record<string, { title: string; description: string; bg?: string }> = {
   home: {
     title: 'Pixels2GenAI',
     description:
       'Write the code behind generative art. Set a pixel. Draw a fractal. Train a network. Guide a diffusion model.',
+  },
+  workshops: {
+    title: 'Workshops in Berlin',
+    description: 'A series of six, from pixels to generative AI. One photo, six ways.',
+    bg: 'workshops',
+  },
+  try: {
+    title: 'Print the Berliner Dom',
+    description: 'As a three-colour poster. A free 15-minute sample lesson, in your browser.',
+    bg: 'try',
+  },
+  research: {
+    title: 'The pilot study',
+    description: 'Evidence behind the curriculum. 9 learners, 6 lessons, 12 Feb 2026.',
+    bg: 'research',
   },
 };
 
@@ -38,12 +55,37 @@ export const { getStaticPaths, GET } = await OGImageRoute({
   param: 'route',
   pages,
   // Default slug fn strips at the last dot, which mangles ids like "1.1.1".
-  // Map the page key straight to "<key>.png" instead.
-  getSlug: (path) => `${path}.png`,
-  getImageOptions: (_path, page) => ({
+  // Map the page key straight to "<key>.jpg" instead.
+  getSlug: (path) => `${path}.jpg`,
+  getImageOptions: (_path, page) => {
+    // OG-2 page cards: dark band on top, the page's own images below.
+    if (page.bg) {
+      return {
+        title: page.title,
+        description: page.description,
+        logo: undefined,
+        format: 'JPEG',
+        quality: 85,
+        bgGradient: [[18, 18, 20], [18, 18, 20]],
+        bgImage: { path: `./src/assets/og/${page.bg}.jpg`, fit: 'cover' },
+        border: { color: [124, 155, 240], width: 12, side: 'inline-start' },
+        padding: 72,
+        font: {
+          title: { color: [242, 238, 230], size: 60, weight: 'Bold', lineHeight: 1.12, families: ['Literata', 'Georgia', 'serif'] },
+          description: { color: [210, 206, 198], size: 28, lineHeight: 1.35, families: ['Plus Jakarta Sans', 'Helvetica', 'sans-serif'] },
+        },
+        fonts: [
+          'https://api.fontsource.org/v1/fonts/literata/latin-700-normal.ttf',
+          'https://api.fontsource.org/v1/fonts/plus-jakarta-sans/latin-400-normal.ttf',
+        ],
+      };
+    }
+    return {
     title: page.title,
     description: page.description,
     logo: undefined,
+    format: 'JPEG',
+    quality: 85,
     // Fallback gradient (shown only if the bg image fails to load).
     bgGradient: [
       [18, 18, 20], // --bg (dark)
@@ -74,5 +116,6 @@ export const { getStaticPaths, GET } = await OGImageRoute({
       'https://api.fontsource.org/v1/fonts/literata/latin-700-normal.ttf',
       'https://api.fontsource.org/v1/fonts/plus-jakarta-sans/latin-400-normal.ttf',
     ],
-  }),
+    };
+  },
 });

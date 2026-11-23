@@ -144,7 +144,7 @@ export default defineConfig({
     // Markdown and are not rendered: keep them plain text.
     mdx({ remarkPlugins: [remarkSectionize, remarkMath], rehypePlugins: [rehypeKatex, rehypeCitations] }),
     sitemap({
-      // The /og/*.png endpoints are social-card images, not crawlable pages.
+      // The /og/*.jpg endpoints are social-card images, not crawlable pages.
       // /announce/thanks (form confirmation) and /404 are noindex pages.
       // Everything below /workshops is the participant area (noindex, gated);
       // the workshopArea integration fails the build if one slips through.

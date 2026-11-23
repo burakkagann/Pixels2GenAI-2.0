@@ -19,7 +19,7 @@ interface Props {
   title: string;
   description?: string;
   onLanding?: boolean;
-  /** Path (site-relative) to the OG/Twitter card image. Defaults to /og/home.png. */
+  /** Path (site-relative) to the OG/Twitter card image. Defaults to /og/home.jpg. */
   ogImage?: string;
   /**
    * Optional JSON-LD, emitted as one <script type="application/ld+json"> per
@@ -42,7 +42,7 @@ const {
   title,
   description = 'Free, open-source Python lessons in generative art. Set a pixel, draw a fractal, train a network, guide a diffusion model.',
   onLanding = false,
-  ogImage = '/og/home.png',
+  ogImage = '/og/home.jpg',
   jsonLd,
   noindex = false,
   announceModal = true,
@@ -105,7 +105,7 @@ const UMAMI_WEBSITE_ID = 'ce720437-0271-4626-b1cf-84d9f6b1a40c';
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="alternate" type="application/rss+xml" title="Pixels2GenAI — Lessons" href="/feed.xml" />
+  <link rel="alternate" type="application/rss+xml" title="Pixels2GenAI: Lessons" href="/feed.xml" />
   <link rel="me" href="https://mastodon.social/@burakkagan" />
   <meta name="theme-color" content="#F6F3EC" />
 
