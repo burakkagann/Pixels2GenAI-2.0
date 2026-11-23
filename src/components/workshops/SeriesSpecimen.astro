@@ -27,7 +27,7 @@ const onSale = (id: WorkshopId) => TICKETS.onSale.includes(id);
 const P = TICKETS.price;
 const late = new Date().toISOString().slice(0, 10) >= TICKETS.passLate.from;
 const passPrice = late ? TICKETS.passLate.standard : P.passStandard;
-const ticketHref = TICKETS.pretix.w1 ?? '/workshops#tickets';
+const ticketHref = TICKETS.buy.w1 ?? '/workshops#tickets';
 const cards: MiniCardItem[] = SERIES.map((w) => ({
   href: '/workshops',
   band: bandKey(w.band),

@@ -21,9 +21,8 @@ import '@/styles/workshops-page.css';
 
 const datesPending = SERIES.some((w) => !w.dateIso);
 const [first] = SERIES;
-const w1Shop = TICKETS.pretix.w1;
-const w1Luma = TICKETS.luma.w1;
-const passShop = TICKETS.pretix.pass;
+const w1Shop = TICKETS.buy.w1;
+const passShop = TICKETS.buy.pass;
 const P = TICKETS.price;
 const late = new Date().toISOString().slice(0, 10) >= TICKETS.passLate.from;
 const pass = late
@@ -78,7 +77,6 @@ const pass = late
           <p class="tk-sub">€{P.reduced} reduced for {TICKETS.reducedFor}. No proof needed.</p>
           <div class="sc-btns">
             {w1Shop ? <a class="ws-btn btn-sale" href={w1Shop}>Get a ticket →</a> : <p class="tk-later">{TICKETS.notReady}</p>}
-            {w1Luma && <a class="ws-btn btn-pink" href={w1Luma}>Also on Luma</a>}
           </div>
         </div>
         <div class="tk-col">

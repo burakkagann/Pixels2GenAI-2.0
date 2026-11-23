@@ -17,7 +17,7 @@ interface Props {
 
 const { workshop: w } = Astro.props;
 const onSale = TICKETS.onSale.includes(w.id);
-const shop = TICKETS.pretix[w.id] ?? null;
+const shop = TICKETS.buy[w.id] ?? null;
 
 // Calendar tile parts, and the day single tickets open (four weeks before).
 const day = w.dateIso ? new Date(`${w.dateIso}T12:00:00Z`) : null;
