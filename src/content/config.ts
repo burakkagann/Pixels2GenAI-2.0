@@ -20,6 +20,8 @@ const lessons = defineCollection({
     /** Cycle: I (foundations) | II (advanced) | III (AI/ML). */
     cycle: z.enum(['I', 'II', 'III']).default('I'),
     title: z.string(),
+    /** Optional search title for <title>, og:title and JSON-LD name. The H1 keeps `title`. */
+    seoTitle: z.string().optional(),
     /** One-sentence italic lead under the H1. */
     objective: z.string(),
     /** Optional search-snippet text (<= 160 chars) for meta/og descriptions.

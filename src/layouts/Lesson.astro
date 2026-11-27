@@ -34,6 +34,7 @@ interface Props {
     module: string;
     cycle: 'I' | 'II' | 'III';
     title: string;
+    seoTitle?: string;
     objective: string;
     description?: string;
     framework: 'hands-on' | 'conceptual' | 'hybrid' | 'project';
@@ -101,10 +102,12 @@ function isoDuration(d: string): string | null {
   return `PT${minutes}M`;
 }
 
+const seoName = f.seoTitle ?? f.title;
+
 const lessonJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'LearningResource',
-  name: f.title,
+  name: seoName,
   description: plainObjective,
   educationalLevel: f.level,
   learningResourceType: 'lesson',
@@ -167,7 +170,7 @@ const jsonLdBlocks = [lessonJsonLd, breadcrumbJsonLd, ...(faqJsonLd ? [faqJsonLd
 ---
 
 <Base
-  title={`${slug} ${f.title}`}
+  title={seoName}
   description={snippet}
   ogImage={`/og/lessons/${slug}.jpg`}
   jsonLd={jsonLdBlocks}
